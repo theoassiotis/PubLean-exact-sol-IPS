@@ -1,0 +1,6 @@
+step	exit_code	elapsed_seconds	command
+environment	0	0.475	isolated environment and toolchain check
+default-build	0	165.138	lake build -Kjobs=2
+complete-build	0	228.815	lake build -Kjobs=2 ExactSolIPS IPSReceiving Check Solution
+statement-and-axiom-check	0	4.968	lake env lean --trust=0 -j1 verification/Check.lean
+snapshot-and-axiom-policy	0	19.433	python3 -B verification/check.py --axiom-log <statement-and-axiom-check.log> --dependency-checkouts

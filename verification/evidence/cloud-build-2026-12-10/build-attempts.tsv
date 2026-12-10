@@ -1,0 +1,5 @@
+attempt	exit_code	elapsed_seconds	classification
+1	1	3370.529	public cache regeneration blocked by read-only mount
+2	1	0.009	launcher failed before compilation
+3	1	704.625	public cache regeneration blocked by read-only mount
+4	0	228.815	passed

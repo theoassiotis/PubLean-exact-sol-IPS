@@ -1,0 +1,161 @@
+{
+  "source_commit": "394094513c71d86d59bfd7bbbfd93137e8c0b91b",
+  "source_archive_sha256": "235cff9c60029fc202c423c59f1989b93c95685b97810cc9443fb7b0827d7654",
+  "source_file_manifest_sha256": "61fb22de7054a5ba2dee10d603be4a1ee53c6c6a59a46e45169567f6e80d2810",
+  "mathematical_sources_sha256": "40d58e1ead4f5520db5ace1c0d753bffd0c528104c238dbe46bd737cff6e2bec",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "platform": "x86_64 Linux, Cloud workspace",
+  "cpu_quota": 4,
+  "memory_limit_bytes": 17179869184,
+  "build_jobs": 2,
+  "lean_num_threads": 2,
+  "dependency_revisions": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "isolation": {
+    "fresh_owned_build_directory": true,
+    "network_disabled_during_compilation": true,
+    "development_and_private_companion_checkouts_hidden": true,
+    "public_dependency_sources": "fresh Git checkouts at locked revisions",
+    "standard_public_caches": "Eight shared public caches mounted read-only; Mathlib outputs copied to a consolidated task-local writable cache for regeneration; no companion artifacts supplied"
+  },
+  "commands": [
+    {
+      "step": "environment",
+      "started_utc": "2026-12-10T12:49:40.794644+00:00",
+      "elapsed_seconds": 0.4746461510003428,
+      "exit_code": 0,
+      "command": "isolated environment and toolchain check"
+    },
+    {
+      "step": "default-build",
+      "started_utc": "2026-12-10T12:49:41.269603+00:00",
+      "elapsed_seconds": 165.13773046499955,
+      "exit_code": 0,
+      "command": "lake build -Kjobs=2"
+    },
+    {
+      "step": "complete-build",
+      "started_utc": "2026-12-10T14:06:30.022832+00:00",
+      "elapsed_seconds": 228.81507014499948,
+      "exit_code": 0,
+      "command": "lake build -Kjobs=2 ExactSolIPS IPSReceiving Check Solution"
+    },
+    {
+      "step": "statement-and-axiom-check",
+      "started_utc": "2026-12-10T14:10:18.840593+00:00",
+      "elapsed_seconds": 4.968392524999217,
+      "exit_code": 0,
+      "command": "lake env lean --trust=0 -j1 verification/Check.lean"
+    },
+    {
+      "step": "snapshot-and-axiom-policy",
+      "started_utc": "2026-12-10T14:10:23.809858+00:00",
+      "elapsed_seconds": 19.4330041860012,
+      "exit_code": 0,
+      "command": "python3 -B verification/check.py --axiom-log <statement-and-axiom-check.log> --dependency-checkouts"
+    }
+  ],
+  "freshly_compiled_owned_modules": 2335,
+  "excluded_source_modules": {
+    "Challenge": "intentional theorem placeholders; no new Comparator run requested"
+  },
+  "historical_evidence": "preserved byte for byte; six compact-start dependency extensions remain outside exact historical export binding",
+  "setup_note": "An initial isolation launcher listed an absent Cli cache and exited 1 before compilation; the successful launcher mounted only the eight existing public caches read-only.",
+  "new_comparator_runs": 0,
+  "new_independent_kernel_or_export_runs": 0,
+  "complete_build_attempts": [
+    {
+      "step": "complete-build",
+      "command": [
+        "lake",
+        "build",
+        "-Kjobs=2",
+        "ExactSolIPS",
+        "IPSReceiving",
+        "Check",
+        "Solution"
+      ],
+      "started_utc": "2026-12-10T12:52:26.408076+00:00",
+      "elapsed_seconds": 3370.5291903899997,
+      "exit_code": 1
+    },
+    {
+      "step": "complete-build",
+      "command": [
+        "lake",
+        "build",
+        "-Kjobs=2",
+        "ExactSolIPS",
+        "IPSReceiving",
+        "Check",
+        "Solution"
+      ],
+      "started_utc": "2026-12-10T13:50:54.209530+00:00",
+      "elapsed_seconds": 0.008750146000238601,
+      "exit_code": 1
+    },
+    {
+      "step": "complete-build",
+      "command": [
+        "lake",
+        "build",
+        "-Kjobs=2",
+        "ExactSolIPS",
+        "IPSReceiving",
+        "Check",
+        "Solution"
+      ],
+      "started_utc": "2026-12-10T13:51:53.974020+00:00",
+      "elapsed_seconds": 704.6245514360016,
+      "exit_code": 1
+    },
+    {
+      "step": "complete-build",
+      "command": [
+        "lake",
+        "build",
+        "-Kjobs=2",
+        "ExactSolIPS",
+        "IPSReceiving",
+        "Check",
+        "Solution"
+      ],
+      "started_utc": "2026-12-10T14:06:30.022832+00:00",
+      "elapsed_seconds": 228.81507014499948,
+      "exit_code": 0
+    }
+  ],
+  "public_cache_recovery": {
+    "failed_public_modules": [
+      "Mathlib.Probability.IdentDistribIndep",
+      "Mathlib.Probability.HasCondDistrib",
+      "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+      "Mathlib.Algebra.Module.Presentation.Basic",
+      "Mathlib.LinearAlgebra.QuadraticForm.Isometry",
+      "Mathlib.Algebra.TrivSqZeroExt.Basic",
+      "Mathlib.RingTheory.Congruence.Hom",
+      "Mathlib.LinearAlgebra.Alternating.Curry",
+      "Mathlib.Data.Set.PowersetCard",
+      "Mathlib.LinearAlgebra.Multilinear.TensorProduct",
+      "Mathlib.Topology.UniformSpace.Dini",
+      "Mathlib.LinearAlgebra.TensorAlgebra.Basic",
+      "Mathlib.Order.Hom.PowersetCard",
+      "Mathlib.LinearAlgebra.PiTensorProduct.Basic"
+    ],
+    "local_writable_public_subtrees": [
+      "lib/lean",
+      "ir"
+    ]
+  },
+  "temporary_descriptors_reclaimed": 1983
+}

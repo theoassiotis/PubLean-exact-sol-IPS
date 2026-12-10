@@ -125,7 +125,9 @@
     "matrixBougerol"
   ],
   "historical_coverage": "verification/evidence",
-  "packaged_clean_build": "not performed",
+  "packaged_clean_build": "passed; see VERIFICATION_REPORT.md",
   "mathematical_sources_sha256": "40d58e1ead4f5520db5ace1c0d753bffd0c528104c238dbe46bd737cff6e2bec",
-  "historical_source_binding": "verification/evidence/source-binding.json"
+  "historical_source_binding": "verification/evidence/source-binding.json",
+  "clean_build_source_commit": "394094513c71d86d59bfd7bbbfd93137e8c0b91b",
+  "clean_build_receipt": "verification/evidence/cloud-build-2026-12-10/receipt.json"
 }

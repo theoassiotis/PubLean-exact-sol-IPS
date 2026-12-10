@@ -1,0 +1,7 @@
+✖ [6059/6105] Building Mathlib.LinearAlgebra.TensorAlgebra.Basic (16ms)
+error: read-only file system (error code: 30)
+✖ [6067/6119] Building Mathlib.Order.Hom.PowersetCard (12ms)
+error: failed to remove output artifacts: read-only file system (error code: 30)
+✖ [6072/6135] Building Mathlib.LinearAlgebra.PiTensorProduct.Basic (9ms)
+error: read-only file system (error code: 30)
+error: build failed

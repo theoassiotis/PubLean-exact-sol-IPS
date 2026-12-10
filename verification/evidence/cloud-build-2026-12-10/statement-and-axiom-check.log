@@ -1,0 +1,14 @@
+'IPSComparator.theorem1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IPSComparator.theorem1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IPSComparator.theorem1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IPSComparator.theorem1_9_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IPSComparator.reflected_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IPSComparator.bessel_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IPSComparator.noncolliding_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSolIPS.IsNoncolliding.exists_finiteObservationArray_confluentNewtonDensity_of_standing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactSolIPS.Reuse.section6_proposition65_of_standing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSolIPS.Reuse.section6_corollary68_same_array_of_standing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

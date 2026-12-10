@@ -1,0 +1,4 @@
+PASS: 2369 payload hashes, 2336 Lean token contracts, seven statements.
+PASS: import closure, vendored Lake entries, public pins, placeholder isolation and links.
+PASS: all seven required transitive axiom reports use permitted axioms.
+PASS: public dependency checkouts match locked revisions and tracked sources.
