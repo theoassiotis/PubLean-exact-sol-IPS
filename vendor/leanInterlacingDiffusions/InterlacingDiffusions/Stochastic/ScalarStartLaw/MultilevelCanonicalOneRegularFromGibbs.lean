@@ -1,0 +1,130 @@
+module
+
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.MultilevelCanonicalOneRegularLaw
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.MultilevelCanonicalOneRegularGibbs
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.MultilevelCanonicalOneRegularFixedLaw
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.OneWallRegularDoobComparison
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.SuppliedDoobPairLaw
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.OneWallRegularDoobPositionKernel
+public import InterlacingDiffusions.Kernel.MarkovInitialMixture
+public import InterlacingDiffusions.Stochastic.FiniteIndependentBrownian
+public import InterlacingDiffusions.Stochastic.ScalarStartLaw.OneWallRegularSuppliedTransformedLaw
+
+/-! Produce the actual arbitrary-upper one-regular pair FDD directly from
+the lower Markov law and actual forward/reverse initial Gibbs readouts. -/
+
+@[expose] public section
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4200000
+set_option Elab.async false
+set_option quotPrecheck false
+open Set Filter MeasureTheory ProbabilityTheory
+open scoped NNReal ENNReal ProbabilityTheory Topology
+open InterlacingDiffusions.Analysis LaguerreGeneral.Internal
+
+namespace InterlacingDiffusions.Stochastic.ScalarStartLaw
+open OneWallRegularTwoLevelStage ContinuousPathHorizon
+
+variable {Ω₀ : Type*} {mΩ₀ : MeasurableSpace Ω₀}
+  {P₀ : Measure Ω₀} [IsProbabilityMeasure P₀]
+  {B₀ : ℝ≥0 → Ω₀ → ℝ} {hB₀ : IsBrownianReal B₀ P₀} {ℱ₀ : Filtration ℝ≥0 mΩ₀}
+  {hB₀a : StronglyAdapted ℱ₀ B₀}
+  {hind₀ : ∀ s t, s ≤ t →
+    Indep (MeasurableSpace.comap (fun ω => B₀ t ω - B₀ s ω) inferInstance) (ℱ₀ s) P₀}
+  {a b : ℝ → ℝ} {I : Set ℝ} {c wall : ℝ} {isLower : Bool}
+  {W : ScalarOneWallExhaustion I isLower wall} {E₀ : ScalarInteriorExhaustion I c}
+  (X₀ : OneWallLifetimeKernelFamily a b W hB₀ ℱ₀ hB₀a hind₀)
+  (Y₀ : LifetimeScalarKernelFamily a (fun r => deriv a r-b r) E₀ hB₀ ℱ₀ hB₀a hind₀)
+  (R : ScalarDiffusionRegularOn a b I) (D : ScalarRegularEndpointLimits a b I wall)
+  (hNull₀ : ∀ N : Set Ω₀, P₀ N=0 → MeasurableSet[ℱ₀ 0] N)
+  (hc : c ∈ I) {k : ℝ} (hk : 0 < k)
+  (L : ℝ≥0) (hb : LipschitzOnWith L b I) {ρ : ℝ → ℝ} (hρ : YWModulusData ρ)
+  (hNoise : ∀ x ∈ I, ∀ y ∈ I, x ≠ y →
+    (Real.sqrt (a x)-Real.sqrt (a y))^2 ≤ ρ |x-y|)
+  (q₀ u v : I) (huv : u.val < v.val)
+  (hSigma : if isLower then scalarFellerUpperSigma a b I c k q₀.val = ⊤
+    else scalarFellerLowerSigma a b I c k q₀.val = ⊤)
+  {n : ℕ}
+
+local notation "A" => (Fin (n+2) → ℝ) × (Fin (n+1) → ℝ)
+local notation "weak" => {z : A | unequalInterlaces z.1 z.2}
+local notation "Live" => interlacingLiveSet weak (insert wall I) I
+local notation "Y" => interiorStrictChamber I (n+1)
+local notation "Kdual" => actualFellerKMKernel (n := n+1) Y₀ R.dual hNull₀ hc
+  (one_div_pos.mpr (mul_pos (R.positive c hc) hk))
+
+local notation "XA" => (Fin (n+2) → ℝ)
+local notation "Xi" => interiorStrictChamber I (n+2)
+local notation "H" => actualOneWallUnequalNormalizer
+  (wall := wall) (a := a) (b := b) (c := c) (k := k) (n := n) R.isOpen
+local notation "Λ" => actualOneWallUnequalNormalizedLink
+  (wall := wall) (a := a) (b := b) (c := c) (k := k) (n := n) R.isOpen
+local notation "Qh" => X₀.actualOneWallUnequalYDoobKernel (n := n) Y₀ R D hNull₀ hc hk
+  L hb hρ hNoise q₀ u v huv hSigma
+local notation "Ph" => X₀.actualOneWallUnequalUpperDoobKernel (n := n) Y₀ R D hNull₀ hc hk
+  L hb hρ hNoise q₀ u v huv hSigma
+local notation "Pd" => actualFellerKMDoobKernel (n := n+1) Y₀ R.dual hNull₀ hc
+  (one_div_pos.mpr (mul_pos (R.positive c hc) hk))
+local notation "eff" => fellerDoobEigenvalue
+
+local notation "w" => InterlacingWallIndices.unequal (n+1)
+local notation "V" => ReflectedPathValues (Fin (n+2)) (Fin (n+1))
+
+local notation "Val" => ReflectedPathValues (Fin (n+2)) (Fin (n+1))
+local notation "Path" => C(ℝ≥0,Val)
+local notation "YP" => C(ℝ≥0,Fin (n+1) → ℝ)
+local notation "label" => fun (x₀ : Xi) (f : Path) => observationIn x₀ Prod.fst (f 0).1
+local notation "Z" => fun (z₀ : Live) (t : ℝ≥0) (f : Path) => observationIn z₀ id (f t).1
+
+/-- The actual random-upper one-regular pair law follows from the lower
+Markov law and the forward/reverse Gibbs readouts. There is no supplied
+conditional pair law or conditional lower-FDD premise. Both regular-wall
+orientations and the literal physical readout are retained. -/
+theorem canonicalOneRegularDoob_randomUpper_markovFDD_of_gibbs
+    (rate : ℝ) (h : Y → ℝ≥0∞)
+    (Ly : ℝ≥0) (hyb : LipschitzOnWith Ly (fun r => deriv a r-b r) I)
+    (hh : Measurable h) (hPos : ∀ y, 0 < h y ∧ h y < ∞)
+    (hEigen : ∀ t y, ∫⁻ y', h y' ∂Kdual t y = eff rate t * h y)
+    (hNorm : ∀ x' : Xi, 0 < H h x' ∧ H h x' < ∞)
+    (μ : Measure Path) [IsProbabilityMeasure μ]
+    (hSDER : HasCanonicalOneWallReflectedSDER μ a b I w isLower wall)
+    (x₀ : Xi) (y₀ : Y) (z₀ : Live)
+    (hInitial : ∀ᵐ f ∂μ, (f 0).1.1 ∈ (Xi : Set XA))
+    (hY : ∀ᵐ f ∂μ, ∀ t, (f t).1.2 ∈ (Y : Set _))
+    (hInc : ∀ᵐ f ∂μ, ∀ t,
+      (∀ i k, (w).lower i = some k → (f t).1.2 k ≤ (f t).1.1 i) ∧
+      (∀ i k, (w).upper i = some k → (f t).1.1 i ≤ (f t).1.2 k))
+    (hFresh : IndepFun (fun f i => (canonicalReflectedDriver i).comp f)
+      (fun f : Path => (label x₀ f,canonicalReflectedLowerRow.comp f)) μ)
+    (hIndependent : iIndepFun (fun i f => (canonicalReflectedDriver i).comp f) μ)
+    (M : MarkovTransitionFamily Y) (J : MarkovTransitionFamily Live)
+    (hLowerK : ∀ s t, s ≤ t → M.kernel s t = Pd (t-s) (eff rate (t-s)) h)
+    (hJointK : ∀ s t, J.kernel s t = Qh (t-s) (eff rate (t-s)) h)
+    (hLowerMarkov : HasNaturalMarkovProperty (μ.map (fun f => canonicalReflectedLowerRow.comp f))
+      (fun t f => observationIn y₀ id (f t))
+      (fun t => ((measurable_observationIn
+        (isOpen_interiorStrictChamber R.isOpen (n+1)).measurableSet y₀ measurable_id).comp
+        (ContinuousMap.measurable_eval t)).stronglyMeasurable) M)
+    (rev : Kernel Y Xi) [IsSFiniteKernel rev]
+    (hLink : HasCondDistrib (fun f : Path => observationIn y₀ id (f 0).1.2) (label x₀)
+      ((Λ h).map liveYProjection) μ)
+    (hReverse : HasCondDistrib (label x₀) (fun f => canonicalReflectedLowerRow.comp f)
+      (rev.comap (fun f : YP => observationIn y₀ id (f 0))
+        ((measurable_observationIn
+          (isOpen_interiorStrictChamber R.isOpen (n+1)).measurableSet y₀ measurable_id).comp
+          (ContinuousMap.measurable_eval 0))) μ) :
+    HasMarkovFiniteDimensionalLaws μ (Z z₀) ((Λ h) ∘ₘ μ.map (label x₀)) J ∧
+      (∀ᵐ f ∂μ, ∀ t, (f t).1 ∈ Live ∧ StrictMono (f t).1.1 ∧ (Z z₀ t f).val = (f t).1) ∧
+      (∀ t, ∀ᵐ f ∂μ, (f t).1.1 ∈ (Xi : Set XA)) := by
+  have hm : Measurable (fun f : Path => canonicalReflectedLowerRow.comp f) :=
+    (canonicalReflectedLowerRow.continuous_postcomp (X := ℝ≥0)).measurable
+  obtain ⟨κ,hκ,hPath,hFDD⟩ := normalizedOneRegular_lowerPath_markovFDD_of_gibbs R hc μ
+    (fun f : Path => canonicalReflectedLowerRow.comp f) hm (label x₀) y₀ M h hh hNorm
+    hLowerMarkov rev hLink hReverse
+  letI := hκ
+  exact canonicalOneRegularDoob_randomUpper_markovFDD X₀ Y₀ R D hNull₀ hc hk L hb hρ hNoise
+    q₀ u v huv hSigma rate h Ly hyb hh hPos hEigen hNorm μ hSDER x₀ y₀ z₀
+    hInitial hY hInc κ hPath hFresh hIndependent M J hLowerK hJointK hFDD
+
+end InterlacingDiffusions.Stochastic.ScalarStartLaw

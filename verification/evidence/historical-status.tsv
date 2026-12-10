@@ -1,0 +1,11 @@
+attempt	step	exit
+initial	sandbox	0
+initial	pins	0
+initial	lake-build	0
+initial	receiving-build	0
+initial	challenge	1
+final	challenge	0
+final	solution	0
+final	challenge-export	0
+final	solution-export	0
+final	comparator	0

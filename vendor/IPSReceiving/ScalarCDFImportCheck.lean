@@ -1,0 +1,10 @@
+import InterlacingDiffusions.Stochastic.ScalarStartLaw.FellerAbsorbedDensityRows
+import ExactSolIPS.ReflectedPsiRepresentation
+
+open InterlacingDiffusions.Stochastic.ScalarStartLaw ExactSolIPS
+
+#check @actual_absorbedCDF_start_deriv_of_nonregular
+#check @actual_dual_density_source_speed_symmetry
+#print axioms actual_absorbedCDF_start_deriv_of_nonregular
+#print axioms actual_dual_density_source_speed_symmetry
+#print axioms reflectedAdjacentKernelIdentity_of_cdf_derivative

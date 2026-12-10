@@ -1,0 +1,37 @@
+import Section6InversePinnedGibbs
+import Section6InverseLaw
+import Section6DonorCanonical
+import Section6DonorCoefficients
+import Section6DonorScalarBasis
+import Section6ReferenceProjection
+import Section6RankOne
+import Section6CanonicalEdgeMixture
+import Section6CompactAction
+import Section6ConditionedDriver
+import Section6InitialFibre
+import Section6ProjectedFibre
+
+/-! Joint import check on the original pin. The compact-start
+edge-law consumer is checked separately against the recorded patch. -/
+
+open ExactSolIPS ExactSolIPS.Reuse
+
+#print axioms section6_lemma66_actualGibbs_of_standing
+#print axioms section6_equation104_of_continuousAction
+#print axioms section6_proposition67_of_standing
+#print axioms section6_proposition67_cancelled_of_standing
+#print axioms section6NormalizedNegativeDerivatives_integral_cancelledDoobGibbsProfile
+#print axioms section6_proposition65_of_proposition31
+#print axioms section6_proposition65_rankOne
+#print axioms section6_corollary68_corner
+#print axioms section6_referenceCorner_pathLaw
+#print axioms section6_referenceEdge_initial
+#print axioms section6ExistsReference_on_canonical_basis
+#print axioms section6CanonicalIncrement_observation
+#print axioms section6ActualKMDoobKernel_eq_across_bases
+#print axioms section6_existsReflectedContinuousLaw_of_point
+#print axioms section6_existsReflectedContinuousLaw_of_initial
+#print axioms section6_reflectedAction_continuousOn_boundedTest
+#print axioms section6Conditioned_canonicalEdgeCompleted
+#print axioms section6InitialFibre_mixture
+#print axioms section6ProjectedPrefix_on_initialFibre

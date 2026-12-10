@@ -1,0 +1,10 @@
+comparator/Challenge.lean:9:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:19:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:29:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:43:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:56:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:66:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:86:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace ↑S
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IPSComparator.theorem1_3",
+    "IPSComparator.theorem1_5",
+    "IPSComparator.theorem1_6",
+    "IPSComparator.theorem1_9_corrected",
+    "IPSComparator.reflected_exists",
+    "IPSComparator.bessel_exists",
+    "IPSComparator.noncolliding_exists"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

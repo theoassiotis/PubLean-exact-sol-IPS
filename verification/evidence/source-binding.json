@@ -1,0 +1,20 @@
+{
+  "historical_wrapper_byte_sha256": {
+    "comparators/Challenge.lean": "b70bc9f9576a52da093d2849f7e659aa2ab855921dba274ebd1c76c1422a8a34",
+    "comparators/Solution.lean": "8d1f1d4339b1e663f2ec4af3a4b6dfb9641b2248018843ad3284ef41ee1db0a8",
+    "comparators/comparator.json": "1b3c832fa4805dba3d75a753ef9137929c3d4fca754ba80631bee49fed97aaab"
+  },
+  "solution_nonstandard_import_closure_modules": 2241,
+  "historical_unchanged_module_token_contracts": 2235,
+  "modules_with_compact_start_source_extension": [
+    "InterlacingDiffusions.Stochastic.ScalarStartLaw.ActualEdgeBackwardLimit",
+    "InterlacingDiffusions.Stochastic.ScalarStartLaw.ActualEdgeChainMoments",
+    "InterlacingDiffusions.Stochastic.ScalarStartLaw.ActualEdgeChainUniqueness",
+    "InterlacingDiffusions.Stochastic.ScalarStartLaw.ActualEdgeConditionalLaw",
+    "InterlacingDiffusions.Stochastic.ScalarStartLaw.ActualEdgeConditionalTests",
+    "InterlacingDiffusions.Stochastic.ScalarStartLaw.ActualEdgeObservation"
+  ],
+  "historical_closure_token_sha256": "066e0bdd706e2e76d90feec758208bc4aec0fe245e07272cc589220b3dc8e3d9",
+  "packaged_closure_token_sha256": "fce6874a24475ff1a8053e3b617d40a984913c1e188c204bb4ad19a3a104f7f5",
+  "scope": "Historical proof exports are not fresh exports of this package. The wrapper input bytes match; compact-start source extensions alter six dependency modules for Section 6. Their existing deterministic interfaces are retained, but proof bodies differ. Source continuity does not replace compilation or kernel replay of the packaged snapshot."
+}

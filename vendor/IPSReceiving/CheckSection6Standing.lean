@@ -1,0 +1,31 @@
+import Section6CanonicalEdgeCorner
+import Section6StandingEquation104
+import Section6ReferenceMixedEdge
+
+/-! Joint kernel and axiom check on the with the compact-start
+patch. `CheckSection6` is the separate original-pin check. -/
+
+open ExactSolIPS ExactSolIPS.Reuse
+
+#check section6StandingDoobRows_topDensity
+#check section6_proposition65_of_standing
+#check section6_corollary68_of_standing
+#check Section6StandingCornerLaws.reference_corner
+#check section6_corollary68_same_array_of_standing
+#check section6_equation104_of_standing
+#check section6_signedRightEdgeMarginal_of_standing
+
+#print axioms section6StandingDoobRows_topDensity
+#print axioms section6StandingAdjacent
+#print axioms section6_existsStandingReference
+#print axioms section6CanonicalReference_edge
+#print axioms section6_proposition65_of_standing
+#print axioms section6_existsStandingTopContinuousLaw
+#print axioms section6_corollary68_of_standing
+#print axioms Section6StandingCornerLaws.reference_corner
+#print axioms section6StandingReference_mixedEdge
+#print axioms Section6StandingCornerLaws.reference_edge
+#print axioms section6_corollary68_same_array_of_standing
+#print axioms section6StandingReference_corner_pathLaw
+#print axioms section6_equation104_of_standing
+#print axioms section6_signedRightEdgeMarginal_of_standing

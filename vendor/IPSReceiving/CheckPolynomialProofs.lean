@@ -1,0 +1,82 @@
+module
+
+public import ExactSolIPS
+
+open ExactSolIPS
+
+#check qPolynomial_existsUnique
+#check eval_qPolynomial_of_coincident
+#check polynomialFlow_eval_hasSum
+#check polynomialFlow_eval_analyticAt
+#check polynomialFlow_leadingCoeff
+#check (polynomialFlow_composition : ∀ C, PolynomialFlowComposition C)
+#check @polynomialDensityAgreement_of_dynkin
+#check @backwardFlowMartingale_of_dynkin_and_pathLaw
+#check @ScalarTransitions.polynomialDynkinLaw_of_localDynkin
+#check @reflectedBiorthogonality_of_localDomination
+#check @newtonNumerator_eval_telescoping
+#check @interlacingIndicatorMatrix_det
+#check @hattedInterlacingIndicatorMatrix_det
+#check @hasFredholmValue_of_finite_factorial_moments
+
+#print axioms qPolynomial_existsUnique
+#print axioms eval_qPolynomial_of_coincident
+#print axioms polynomialFlow_eval_hasSum
+#print axioms polynomialFlow_eval_analyticAt
+#print axioms polynomialFlow_leadingCoeff
+#print axioms polynomialFlow_composition
+#print axioms polynomialDensityAgreement_of_dynkin
+#print axioms backwardFlowMartingale_of_dynkin_and_pathLaw
+#print axioms ScalarTransitions.polynomialDynkinLaw_of_localDynkin
+#print axioms polynomialGenerator_lyapunov_bound
+#print axioms reflectedBiorthogonality_of_localDomination
+#print axioms newtonNumerator_eval_telescoping
+#print axioms interlacingIndicatorMatrix_det
+#print axioms hattedInterlacingIndicatorMatrix_det
+#print axioms hasFredholmValue_of_finite_factorial_moments
+
+#print axioms polynomialFlow_tendstoLocallyUniformly
+#print axioms scalarChartExit_cofinal
+#print axioms stoppedLyapunovMoment_le_exp
+#print axioms integral_pathPolynomial_dynkin_of_compact_stops
+#print axioms ScalarTransitions.polynomialDynkinLaw_of_compact_stops
+#print axioms polynomialGenerator_eval_re
+#print axioms polynomialGenerator_eval_im
+#print axioms uniform_stoppedPolynomial_L2
+#print axioms integral_andreief_ordered_interval
+#print axioms strict_multitime_density_factorization
+#print axioms doobDensity_normalization_of_polynomialDensityAgreement
+#print axioms integral_fixedSizeChainDensity_eq_gram
+#print axioms PolynomialWeightIntegrable.leftPrimitiveFubini
+#print axioms reflectedBiorthogonalKernel_eq_reflectedKernel_of_densityAgreement
+#print axioms intervalIntegral_stoppedPolynomialRate
+#print axioms hasCompactStoppedPolynomialDynkin_of_real_prefix
+#print axioms HasCompactStoppedPolynomialDynkin.congr_prefix
+
+#print axioms polynomial_integral_withDensity
+#print axioms polynomialMoment_eq_polynomialFlow
+#print axioms integral_pathPolynomial_eq_polynomialFlow_of_compact_stops
+#print axioms ScalarTransitions.polynomialDynkinLaw_of_compact_stops_of_marginals
+#print axioms reflectedPsi62Representation_of_localDomination
+#print axioms reflectedBiorthogonalKernel_eq_reflectedKernel_of_adjacentIdentity
+#print axioms besselWalkExpansion_ae_stoppedWalk
+#print axioms besselHitFlow_eq_sum_of_ne
+#print axioms besselHitPotential_eq_integral_sum
+#print axioms besselKernel_eq_viaDiagonal_of_right_jets
+#print axioms besselKilledBoundary_of_transposedSeries
+#print axioms newton_density_backward_biorthogonality
+#print axioms newton_two_time_product_pairing
+#print axioms contourKernel_newton_decomposition_real
+#print axioms circleIntegral_newtonPrefixPole_of_coincident
+#print axioms hasFredholmValue_reflectedEvent_of_array
+#print axioms theorem1_3_of_reflectedGapModels
+#print axioms theorem1_5_of_reflectedGapModels
+#print axioms ScalarTransitions.transition_chapmanKolmogorov
+#print axioms ScalarTransitions.density_chapmanKolmogorov_ae
+#print axioms ScalarTransitions.scalarDensityChapmanKolmogorov
+#print axioms doobDensity_chapmanKolmogorov_of_density
+#print axioms withDensity_doobDensity_eq_tilted_killed
+#print axioms isProbabilityMeasure_doobDensity
+#print axioms ordered_vandermonde_eigenrelation_of_monomial_moments
+#print axioms doobDensity_integral_eq_one_of_monomial_moments
+#print axioms isProbabilityMeasure_doobDensity_of_normalization

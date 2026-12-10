@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Exact solution of interacting particle systems related to random matrices: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+preferred-citation:
+  type: article
+  title: "Exact solution of interacting particle systems related to random matrices"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  year: 2023
+  url: "https://arxiv.org/abs/2210.12450v2"
